@@ -1,82 +1,74 @@
-Sistema de Análise Energética
-1. Introdução
-Sistema responsável pelo monitoramento, avaliação e projeção do estado energético de uma colônia em ambiente restrito. A solução é baseada em processamento determinístico, com execução síncrona e baixo custo computacional. O escopo inclui análise de variáveis operacionais, aplicação de regras de decisão e estimativa de geração futura.
+# SISTEMA DE GESTÃO ENERGÉTICA DA COLÔNIA
 
-2. Escopo Funcional
-O sistema cobre três funções principais:
-    • Avaliação do estado energético atual 
-    • Execução de lógica de decisão baseada em regras 
-    • Previsão de geração de energia em curto prazo 
-Não inclui persistência de dados, integração externa ou aprendizado automático.
+## DESCRIÇÃO
+Este projeto tem como objetivo simular um sistema inteligente de gestão energética em uma colônia, utilizando análise de dados, previsão de consumo e tomada de decisão automatizada.
 
-3. Entradas
-O sistema recebe um conjunto mínimo de variáveis numéricas:
-    • Geração de energia (G) 
-    • Consumo de energia (C) 
-    • Intensidade do vento (V) 
-Todas as variáveis são tratadas como valores escalares em ponto flutuante.
+A estrutura do sistema foi desenvolvida de forma modular, permitindo melhor organização, manutenção e compreensão do funcionamento geral.
 
-4. Processamento
-O pipeline é composto por três etapas sequenciais:
-4.1 Cálculo de Métricas
-São derivadas três métricas principais:
-    • Balanço energético: diferença entre geração e consumo 
-    • Taxa de consumo relativo: razão entre consumo e geração ajustada 
-    • Eficiência energética: razão entre geração e consumo ajustada 
-Ajustes aditivos são aplicados para evitar divisão por zero.
-4.2 Avaliação de Estado
-O estado do sistema é classificado com base nas seguintes condições:
-    • Estado crítico: balanço energético negativo ou consumo relativo superior ao limite unitário 
-    • Estado nominal: demais casos 
-4.3 Tomada de Decisão
-Em estado crítico:
-    • Ativação de alerta operacional 
-    • Ativação de modo de economia energética 
-Em estado nominal:
-    • Nenhuma ação corretiva é aplicada 
-4.4 Previsão
-A previsão de geração futura é realizada por modelo linear paramétrico, considerando geração atual e intensidade do vento. Os coeficientes são fixos e definidos em tempo de implementação.
+---
 
-5. Saídas
-O sistema retorna uma estrutura contendo:
-    • Métricas calculadas 
-    • Classificação do estado 
-    • Ações executadas 
-    • Valor estimado de geração futura 
+## OBJETIVO
+- Analisar o consumo energético da colônia  
+- Prever a demanda futura de energia  
+- Auxiliar na tomada de decisões  
+- Otimizar o uso dos recursos disponíveis  
+- Automatizar processos do sistema  
 
-6. Execução
-A execução é centralizada em um ponto único de entrada responsável por:
-    • Receber dados de entrada 
-    • Orquestrar o pipeline de processamento 
-    • Consolidar e retornar resultados 
-O sistema opera de forma síncrona e não mantém estado entre execuções.
+---
 
-7. Restrições
-    • Ausência de armazenamento persistente 
-    • Ausência de adaptação dinâmica de parâmetros 
-    • Modelo preditivo não treinado 
-    • Suporte limitado a variáveis de entrada 
+## ESTRUTURA DO PROJETO
 
-8. Requisitos
-    • Ambiente de execução compatível com Python 3 
-    • Execução local 
-    • Sem dependências externas obrigatórias 
+O sistema é composto pelos seguintes módulos:
 
-9. Considerações de Projeto
-O sistema prioriza:
-    • Simplicidade de implementação 
-    • Previsibilidade de comportamento 
-    • Baixo acoplamento entre módulos 
-    • Facilidade de manutenção 
-A arquitetura adotada é adequada para prototipagem e validação inicial de lógica de controle energético.
+- **análise energética.py**  
+  Responsável pela análise dos dados de energia.
 
-10. Evolução
-Possíveis extensões incluem:
-    • Integração com fontes de dados em tempo real 
-    • Implementação de modelos preditivos treinados 
-    • Expansão do conjunto de variáveis monitoradas 
-    • Introdução de mecanismos adaptativos de decisão 
-    • Implementação de camada de visualização 
+- **previsão de energia.py**  
+  Realiza estimativas de consumo futuro.
 
-11. Conclusão
-O sistema atende aos requisitos básicos de monitoramento e controle energético em ambiente restrito, com abordagem determinística e baixo custo operacional. A solução é adequada como componente inicial em arquiteturas maiores ou como base para evolução incremental.
+- **tomada de decisão.py**  
+  Define ações com base nos dados analisados.
+
+- **executar colônia.py**  
+  Executa o sistema completo.
+
+- **sistema da colônia.py**  
+  Integra todos os módulos do projeto.
+
+- **relatório F3.py**  
+  Gera relatórios com os resultados obtidos.
+
+---
+
+## FUNCIONAMENTO
+
+O sistema opera seguindo as etapas abaixo:
+
+- Coleta e processamento de dados energéticos  
+- Análise das informações  
+- Previsão de consumo  
+- Tomada de decisão  
+- Execução das ações definidas  
+
+---
+
+## TECNOLOGIAS UTILIZADAS
+
+- Python  
+- Programação modular  
+- Lógica de análise e decisão  
+
+---
+
+## RESULTADOS ESPERADOS
+
+- Melhor gestão do consumo energético  
+- Redução de desperdícios  
+- Maior eficiência operacional  
+- Automação de processos  
+
+---
+
+## CONSIDERAÇÕES FINAIS
+
+Este projeto demonstra a aplicação de conceitos de programação e análise de dados na criação de um sistema inteligente, contribuindo para uma gestão energética mais eficiente e organizada.
